@@ -7,6 +7,7 @@ import { ref as phoneNumberRef } from './button-item-phone-number';
 import { ref as quickReplyRef } from './button-item-quick-reply';
 import { ref as optOutRef } from './button-item-opt-out';
 import { ref as mpmRef } from './button-item-mpm';
+import { ref as catalogRef } from './button-item-catalog';
 import { ref as copyCodeRef } from './button-item-coupon';
 import { ref as orderDetailsRef } from './button-item-order-details';
 import { ref as requestContactInfoRef } from './button-item-request-contact-info';
@@ -28,6 +29,7 @@ const buttons: SchemaObject = {
           oneOf: [
             { $ref: copyCodeRef },
             { $ref: mpmRef },
+            { $ref: catalogRef },
             { $ref: optOutRef },
             { $ref: phoneNumberRef },
             { $ref: quickReplyRef },
@@ -46,6 +48,7 @@ const buttons: SchemaObject = {
             mapping: {
               COPY_CODE: copyCodeRef,
               MPM: mpmRef,
+              CATALOG: catalogRef,
               OPT_OUT: optOutRef,
               PHONE_NUMBER: phoneNumberRef,
               QUICK_REPLY: quickReplyRef,
