@@ -20,7 +20,7 @@ const buttons: SchemaObject = {
     properties: {
       items: {
         title: 'Buttons',
-        description: `List of buttons. You can have two URL buttons and only one of the following can be included: ${buttonsDescription.exclusive}. ${buttonsDescription.whatsappOnly} buttons are exclusively for use in [WHATSAPP](tag#WHATSAPP). The CATALOG button must be the only button in the list and is only allowed for templates in the MARKETING category.`,
+        description: `List of buttons. You can have two URL buttons and only one of the following can be included: ${buttonsDescription.exclusive}. ${buttonsDescription.whatsappOnly} buttons are exclusively for use in [WHATSAPP](tag#WHATSAPP). The CATALOG button must be the only button in the list, and is only allowed for templates in the MARKETING category and without a header.`,
         maxItems: 10,
         type: 'array',
         items: {

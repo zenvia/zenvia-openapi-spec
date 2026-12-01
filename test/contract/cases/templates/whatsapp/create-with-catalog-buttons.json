@@ -16,10 +16,6 @@
       "senderId": "SENDER_ID",
       "category": "MARKETING",
       "components": {
-        "header": {
-          "type": "TEXT_FIXED",
-          "text": "some text"
-        },
         "body": {
           "type": "TEXT_FIXED",
           "text": "some text"
@@ -43,10 +39,6 @@
       "senderId": "SENDER_ID",
       "category": "MARKETING",
       "components": {
-        "header": {
-          "type": "TEXT_FIXED",
-          "text": "some text"
-        },
         "body": {
           "type": "TEXT_FIXED",
           "text": "some text"
