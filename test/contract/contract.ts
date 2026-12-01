@@ -124,4 +124,8 @@ describe('API contract test against OpenAPI specification', () => {
     loadTestCases('batches');
   });
 
+  describe('products', async () => {
+    loadTestCases('products');
+  });
+
 });

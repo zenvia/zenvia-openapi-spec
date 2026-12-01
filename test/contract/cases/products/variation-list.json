@@ -1,0 +1,50 @@
+{
+  "name": "list the variations of a product",
+  "request": {
+    "method": "GET",
+    "path": "/products/7c1e0f3a-0000-4000-8000-000000000001/variations",
+    "query": {
+      "status": "ACTIVE"
+    },
+    "headers": {
+      "x-api-token": "some-api-token"
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json",
+      "x-total": "42",
+      "x-page": "1",
+      "x-page-size": "20"
+    },
+    "body": [
+      {
+        "id": "9a2b4c6d-0000-4000-8000-000000000002",
+        "externalId": "SHIRT-001-BLUE-M",
+        "title": "Blue shirt M",
+        "url": "https://shop.example.com/shirt?color=blue",
+        "imageUrl": "https://cdn.example.com/shirt-blue.png",
+        "medias": [
+          {
+            "id": "3f0c5b2e-0000-4000-8000-000000000003",
+            "type": "image",
+            "url": "https://cdn.example.com/shirt-blue.png",
+            "main": true
+          }
+        ],
+        "sku": "SHIRT-BLUE-M",
+        "quantityStock": 10,
+        "price": 4990,
+        "status": "ACTIVE",
+        "optionValues": [
+          {
+            "optionId": "5d1e7a9b-0000-4000-8000-000000000004",
+            "name": "Color",
+            "value": "Blue"
+          }
+        ]
+      }
+    ]
+  }
+}

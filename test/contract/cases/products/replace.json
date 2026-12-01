@@ -1,0 +1,108 @@
+{
+  "name": "replace a product",
+  "request": {
+    "method": "PUT",
+    "path": "/products/7c1e0f3a-0000-4000-8000-000000000001",
+    "query": {},
+    "headers": {
+      "x-api-token": "some-api-token",
+      "content-type": "application/json"
+    },
+    "body": {
+      "title": "Basic shirt",
+      "currency": "BRL",
+      "options": [
+        {
+          "name": "Color",
+          "values": [
+            "Blue",
+            "Red"
+          ]
+        }
+      ],
+      "variations": [
+        {
+          "externalId": "SHIRT-001-BLUE-M",
+          "sku": "SHIRT-BLUE-M",
+          "price": 4990,
+          "quantityStock": 10,
+          "optionValues": [
+            {
+              "name": "Color",
+              "value": "Blue"
+            }
+          ],
+          "medias": [
+            {
+              "type": "image",
+              "url": "https://cdn.example.com/shirt-blue.png",
+              "main": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "response": {
+    "status": 200,
+    "headers": {
+      "content-type": "application/json"
+    },
+    "body": {
+      "id": "7c1e0f3a-0000-4000-8000-000000000001",
+      "marketplace": "OWN",
+      "externalId": "SHIRT-001",
+      "title": "Basic shirt",
+      "shortDescription": "Cotton shirt",
+      "pageUrl": "https://shop.example.com/shirt",
+      "currency": "BRL",
+      "status": "ACTIVE",
+      "medias": [
+        {
+          "id": "3f0c5b2e-0000-4000-8000-000000000003",
+          "type": "image",
+          "url": "https://cdn.example.com/shirt-blue.png",
+          "main": true
+        }
+      ],
+      "options": [
+        {
+          "id": "5d1e7a9b-0000-4000-8000-000000000004",
+          "name": "Color",
+          "values": [
+            "Blue",
+            "Red"
+          ]
+        }
+      ],
+      "variations": [
+        {
+          "id": "9a2b4c6d-0000-4000-8000-000000000002",
+          "externalId": "SHIRT-001-BLUE-M",
+          "title": "Blue shirt M",
+          "url": "https://shop.example.com/shirt?color=blue",
+          "imageUrl": "https://cdn.example.com/shirt-blue.png",
+          "medias": [
+            {
+              "id": "3f0c5b2e-0000-4000-8000-000000000003",
+              "type": "image",
+              "url": "https://cdn.example.com/shirt-blue.png",
+              "main": true
+            }
+          ],
+          "sku": "SHIRT-BLUE-M",
+          "quantityStock": 10,
+          "price": 4990,
+          "status": "ACTIVE",
+          "optionValues": [
+            {
+              "optionId": "5d1e7a9b-0000-4000-8000-000000000004",
+              "name": "Color",
+              "value": "Blue"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
