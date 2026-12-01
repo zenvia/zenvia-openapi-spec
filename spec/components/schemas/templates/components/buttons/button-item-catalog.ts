@@ -5,6 +5,7 @@ import { ref as baseRef } from './button-item-base';
 
 const catalogButton: SchemaObject = {
   type: 'object',
+  description: 'Must be the only button of the template, and is only allowed for templates in the MARKETING category.',
   allOf: [{
     $ref: baseRef,
   }],
