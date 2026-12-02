@@ -12,7 +12,7 @@ import { ref as productCreateRequestRef } from '../../components/schemas/product
 
 const get: OperationObject = {
   summary: 'List products',
-  description: 'List the products of the organization, from every marketplace (OWN and SHOPIFY) unless filtered.',
+  description: 'List the products of the organization, from every marketplace (OWN and SHOPIFY) unless filtered. Each product comes with its variations, filtered by `variationStatus`.',
   tags: [
     'Products',
   ],

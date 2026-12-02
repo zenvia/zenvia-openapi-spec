@@ -18,9 +18,11 @@ Products and variations accept a list of `medias`. Every media must have a `url`
 
 Lists are paginated with `page` (starting at 1) and `size` (default 20, max 100). The total of results is returned in the `x-total` header, and the applied page and page size in `x-page` and `x-page-size`.
 
+The products list returns each product with its variations, like `GET /products/{productId}`. Use `variationStatus` to return only the variations with the given statuses: it filters the variations of each product and does not remove products from the list. To list the variations of a single product, use `GET /products/{productId}/variations`.
+
 ## Errors
 
-Besides `VALIDATION_ERROR`, the product catalog can respond with these error codes:
+Errors follow the format described in [Error Handling](#section/Error-Handling). Besides `VALIDATION_ERROR`, the product catalog can respond with these error codes:
 
 - `PRODUCT_NOT_FOUND` - The product does not exist in the organization.
 - `VARIATION_NOT_FOUND` - The variation does not exist in the product.
@@ -34,7 +36,7 @@ Besides `VALIDATION_ERROR`, the product catalog can respond with these error cod
 - `INTEGRATED_PRODUCT_READ_ONLY` - The product comes from an integrated marketplace and cannot be changed.
 - `MEDIA_UPLOAD_FAILED` - The media storage is temporarily unavailable (status `503`). Try again later.
 
-A `VALIDATION_ERROR` lists the invalid fields in `details`. Besides the field validations, these codes can appear there:
+A `VALIDATION_ERROR` lists the invalid fields in `details`, each one with a `code`, the `path` of the field and a `message`. Besides the field validations, these codes can appear there:
 
 - `INVALID_MEDIA_URL` - The media has no `url`, is not an image, or could not be read from its `url`.
 - `TOO_MANY_MEDIAS` - The request has more new medias to store than the limit per request.

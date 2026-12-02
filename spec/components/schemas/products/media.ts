@@ -6,6 +6,7 @@ const media: SchemaObject = {
   properties: {
     id: {
       type: 'string',
+      nullable: true,
       description: 'The media identifier.',
       example: '3f0c5b2e-0000-4000-8000-000000000003',
     },

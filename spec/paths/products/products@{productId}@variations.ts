@@ -3,21 +3,19 @@ import { ref as page } from '../../components/parameters/products/page';
 import { ref as productId } from '../../components/parameters/products/productId';
 import { ref as size } from '../../components/parameters/products/size';
 import { ref as sku } from '../../components/parameters/products/sku';
-import { ref as status } from '../../components/parameters/products/status';
 import { ref as errorResponseRef } from '../../components/responses/error';
 import { ref as variationRef } from '../../components/schemas/products/variation';
 import { ref as variationCreateRequestRef } from '../../components/schemas/products/variation-create-request';
 
 const get: OperationObject = {
   summary: 'List the variations of a product',
-  description: 'List the variations of a product.',
+  description: 'List the variations of a product. The variations do not include the product, which is the one in the path.',
   tags: [
     'Products',
   ],
   parameters: [
     { $ref: page },
     { $ref: size },
-    { $ref: status },
     { $ref: sku },
   ],
   responses: {

@@ -6,7 +6,7 @@ const status: ParameterObject = {
   name: 'status',
   in: 'query',
   required: false,
-  description: 'Filter by status.',
+  description: 'Filter by the product status.',
   schema: { $ref: statusRef },
 };
 

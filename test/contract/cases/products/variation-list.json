@@ -1,10 +1,10 @@
 {
-  "name": "list the variations of a product",
+  "name": "list the variations of a product filtered by sku",
   "request": {
     "method": "GET",
     "path": "/products/7c1e0f3a-0000-4000-8000-000000000001/variations",
     "query": {
-      "status": "ACTIVE"
+      "sku": "SHIRT-BLUE-M"
     },
     "headers": {
       "x-api-token": "some-api-token"

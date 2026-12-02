@@ -6,6 +6,7 @@ const option: SchemaObject = {
   properties: {
     id: {
       type: 'string',
+      nullable: true,
       description: 'The option identifier.',
       example: '5d1e7a9b-0000-4000-8000-000000000004',
     },
