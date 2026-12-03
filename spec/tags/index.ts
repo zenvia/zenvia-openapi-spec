@@ -27,6 +27,7 @@ const tagDefinitions: {
   { name: 'Journey Launches', file: 'journey-launch' },
   { name: 'Status Groups', file: 'status-groups' },
   { name: 'Contact Batches', file: 'contact-batches' },
+  { name: 'Products', file: 'products' },
   { name: 'Product Batches', file: 'product-batches' },
   { name: 'Order Batches', file: 'order-batches' },
   { name: 'Invoice Batches', file: 'invoice-batches' },
