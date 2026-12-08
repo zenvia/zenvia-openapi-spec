@@ -11,6 +11,7 @@
     "body": {
       "externalId": "SHIRT-001",
       "title": "Basic shirt",
+      "shortDescription": "Cotton shirt",
       "currency": "BRL",
       "options": [
         {

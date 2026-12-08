@@ -10,6 +10,7 @@
     },
     "body": {
       "title": "Basic shirt",
+      "shortDescription": "Cotton shirt",
       "currency": "BRL",
       "options": [
         {

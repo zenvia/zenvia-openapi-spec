@@ -11,6 +11,8 @@ const productCreateRequest: SchemaObject = {
   required: [
     'externalId',
     'title',
+    'shortDescription',
+    'currency',
     'variations',
   ],
   properties: {

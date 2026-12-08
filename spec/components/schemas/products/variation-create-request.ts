@@ -9,6 +9,7 @@ const variationCreateRequest: SchemaObject = {
   additionalProperties: false,
   required: [
     'externalId',
+    'price',
   ],
   properties: {
     externalId: {
@@ -29,7 +30,7 @@ const variationCreateRequest: SchemaObject = {
     price: {
       type: 'integer',
       format: 'int64',
-      description: 'The price, in cents.',
+      description: 'The price, in cents. `0` is accepted.',
       example: 4990,
     },
     url: {

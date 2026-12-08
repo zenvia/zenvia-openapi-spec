@@ -10,6 +10,8 @@ const productReplaceRequest: SchemaObject = {
   additionalProperties: false,
   required: [
     'title',
+    'shortDescription',
+    'currency',
     'variations',
   ],
   properties: {
