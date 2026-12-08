@@ -22,12 +22,14 @@ const productReplaceRequest: SchemaObject = {
     },
     title: {
       type: 'string',
-      description: 'The product title.',
+      pattern: '\\S',
+      description: 'The product title. It cannot be blank.',
       example: 'Basic shirt',
     },
     shortDescription: {
       type: 'string',
-      description: 'The product short description.',
+      pattern: '\\S',
+      description: 'The product short description. It cannot be blank.',
       example: 'Cotton shirt',
     },
     longDescription: {
@@ -42,7 +44,8 @@ const productReplaceRequest: SchemaObject = {
     },
     currency: {
       type: 'string',
-      description: 'The currency of the prices.',
+      pattern: '\\S',
+      description: 'The currency of the prices. It cannot be blank.',
       example: 'BRL',
     },
     status: { $ref: statusRef },
