@@ -3295,6 +3295,241 @@ paths:
           $ref: '#/components/responses/error'
     parameters:
       - $ref: '#/components/parameters/batchId'
+  /products:
+    get:
+      summary: List products
+      description: 'List the products of the organization, from every marketplace (OWN and SHOPIFY) unless filtered. Each product comes with its variations, filtered by `variationStatus`.'
+      tags:
+        - Products
+      parameters:
+        - $ref: '#/components/parameters/products.page'
+        - $ref: '#/components/parameters/products.size'
+        - $ref: '#/components/parameters/products.marketplace'
+        - $ref: '#/components/parameters/products.status'
+        - $ref: '#/components/parameters/products.sku'
+        - $ref: '#/components/parameters/products.variationStatus'
+        - $ref: '#/components/parameters/products.externalId'
+      responses:
+        '200':
+          description: Products listed successfully.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/products.product'
+          headers:
+            x-total:
+              schema:
+                description: The total number of products matching the filters.
+                type: string
+                example: '42'
+            x-page:
+              schema:
+                description: The page number that was applied.
+                type: string
+                example: '1'
+            x-page-size:
+              schema:
+                description: The page size that was applied.
+                type: string
+                example: '20'
+        default:
+          $ref: '#/components/responses/error'
+    post:
+      summary: Create a product
+      description: 'Create a product, with at least one variation. Products created through the API always belong to the OWN marketplace.'
+      tags:
+        - Products
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/products.product-create-request'
+      responses:
+        '201':
+          description: Product created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/products.product'
+        default:
+          $ref: '#/components/responses/error'
+  '/products/{productId}':
+    get:
+      summary: Retrieve a product
+      description: 'Retrieve a product, with its variations, by its id.'
+      tags:
+        - Products
+      responses:
+        '200':
+          description: Product retrieved successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/products.product'
+        default:
+          $ref: '#/components/responses/error'
+    put:
+      summary: Replace a product
+      description: Replace a product and its variations. Only OWN products can be changed.
+      tags:
+        - Products
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/products.product-replace-request'
+      responses:
+        '200':
+          description: Product replaced successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/products.product'
+        default:
+          $ref: '#/components/responses/error'
+    patch:
+      summary: Update a product
+      description: Update only the informed fields of a product. Variations are changed through their own endpoints. Only OWN products can be changed.
+      tags:
+        - Products
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/products.product-patch-request'
+      responses:
+        '200':
+          description: Product updated successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/products.product'
+        default:
+          $ref: '#/components/responses/error'
+    delete:
+      summary: Remove a product
+      description: Remove a product and its variations. Only OWN products can be removed.
+      tags:
+        - Products
+      responses:
+        '204':
+          description: Product removed successfully.
+        default:
+          $ref: '#/components/responses/error'
+    parameters:
+      - $ref: '#/components/parameters/products.productId'
+  '/products/{productId}/variations':
+    get:
+      summary: List the variations of a product
+      description: 'List the variations of a product. The variations do not include the product, which is the one in the path.'
+      tags:
+        - Products
+      parameters:
+        - $ref: '#/components/parameters/products.page'
+        - $ref: '#/components/parameters/products.size'
+        - $ref: '#/components/parameters/products.sku'
+      responses:
+        '200':
+          description: Variations listed successfully.
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/products.variation'
+          headers:
+            x-total:
+              schema:
+                description: The total number of variations matching the filters.
+                type: string
+                example: '3'
+            x-page:
+              schema:
+                description: The page number that was applied.
+                type: string
+                example: '1'
+            x-page-size:
+              schema:
+                description: The page size that was applied.
+                type: string
+                example: '20'
+        default:
+          $ref: '#/components/responses/error'
+    post:
+      summary: Create a variation
+      description: Add a variation to a product. Only OWN products can be changed.
+      tags:
+        - Products
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/products.variation-create-request'
+      responses:
+        '201':
+          description: Variation created successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/products.variation'
+        default:
+          $ref: '#/components/responses/error'
+    parameters:
+      - $ref: '#/components/parameters/products.productId'
+  '/products/{productId}/variations/{variationId}':
+    get:
+      summary: Retrieve a variation
+      description: Retrieve a variation of a product by its id.
+      tags:
+        - Products
+      responses:
+        '200':
+          description: Variation retrieved successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/products.variation'
+        default:
+          $ref: '#/components/responses/error'
+    patch:
+      summary: Update a variation
+      description: Update only the informed fields of a variation. Only variations of OWN products can be changed.
+      tags:
+        - Products
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/products.variation-patch-request'
+      responses:
+        '200':
+          description: Variation updated successfully.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/products.variation'
+        default:
+          $ref: '#/components/responses/error'
+    delete:
+      summary: Remove a variation
+      description: Remove a variation of a product. The last variation of a product cannot be removed. Only variations of OWN products can be removed.
+      tags:
+        - Products
+      responses:
+        '204':
+          description: Variation removed successfully.
+        default:
+          $ref: '#/components/responses/error'
+    parameters:
+      - $ref: '#/components/parameters/products.productId'
+      - $ref: '#/components/parameters/products.variationId'
   /reports/flow/entries:
     get:
       description: Retrieve all entries applying the given filters
@@ -10614,6 +10849,462 @@ components:
           type: string
           description: 'The date and time of the last update to the batch, in ISO 8601 format.'
           example: '2025-07-30T19:56:10.123Z'
+    products.media-request:
+      type: object
+      additionalProperties: false
+      properties:
+        type:
+          type: string
+          description: The media type.
+          example: image
+        url:
+          type: string
+          description: The media URL.
+          example: 'https://cdn.example.com/shirt-blue.png'
+        main:
+          type: boolean
+          description: 'Whether this is the main media. When none is main, the first one becomes the main media.'
+          example: true
+    products.media:
+      type: object
+      properties:
+        id:
+          type: string
+          nullable: true
+          description: The media identifier.
+          example: 3f0c5b2e-0000-4000-8000-000000000003
+        type:
+          type: string
+          nullable: true
+          description: The media type.
+          example: image
+        url:
+          type: string
+          nullable: true
+          description: The media URL.
+          example: 'https://cdn.example.com/shirt-blue.png'
+        main:
+          type: boolean
+          description: Whether this is the main media.
+          example: true
+    products.option-request:
+      type: object
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+          description: The option name.
+          example: Color
+        values:
+          type: array
+          description: The values the option accepts.
+          items:
+            type: string
+          example:
+            - Blue
+            - Red
+    products.option-value-request:
+      type: object
+      additionalProperties: false
+      required:
+        - name
+        - value
+      properties:
+        name:
+          type: string
+          description: 'The option name, as declared in the product options.'
+          example: Color
+        value:
+          type: string
+          description: The option value of this variation.
+          example: Blue
+    products.option-value:
+      type: object
+      properties:
+        optionId:
+          type: string
+          description: The option identifier.
+          example: 5d1e7a9b-0000-4000-8000-000000000004
+        name:
+          type: string
+          description: The option name.
+          example: Color
+        value:
+          type: string
+          description: The option value of this variation.
+          example: Blue
+    products.option:
+      type: object
+      properties:
+        id:
+          type: string
+          nullable: true
+          description: The option identifier.
+          example: 5d1e7a9b-0000-4000-8000-000000000004
+        name:
+          type: string
+          nullable: true
+          description: The option name.
+          example: Color
+        values:
+          type: array
+          nullable: true
+          description: The values the option accepts.
+          items:
+            type: string
+          example:
+            - Blue
+            - Red
+    products.product-create-request:
+      type: object
+      additionalProperties: false
+      required:
+        - externalId
+        - title
+        - shortDescription
+        - currency
+        - variations
+      properties:
+        externalId:
+          type: string
+          description: The product identifier in the client system.
+          example: SHIRT-001
+        title:
+          type: string
+          pattern: \S
+          description: The product title. It cannot be blank.
+          example: Basic shirt
+        shortDescription:
+          type: string
+          pattern: \S
+          description: The product short description. It cannot be blank.
+          example: Cotton shirt
+        longDescription:
+          type: string
+          description: The product long description.
+          example: 'Basic cotton shirt, available in several colors.'
+        pageUrl:
+          type: string
+          description: The product page URL.
+          example: 'https://shop.example.com/shirt'
+        currency:
+          type: string
+          pattern: \S
+          description: The currency of the prices. It cannot be blank.
+          example: BRL
+        status:
+          $ref: '#/components/schemas/products.status'
+        medias:
+          type: array
+          description: The product medias.
+          items:
+            $ref: '#/components/schemas/products.media-request'
+        options:
+          type: array
+          description: The product options.
+          items:
+            $ref: '#/components/schemas/products.option-request'
+        variations:
+          type: array
+          description: The product variations.
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/products.variation-create-request'
+    products.product-patch-request:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        title:
+          type: string
+          pattern: \S
+          description: The product title. It cannot be blank.
+          example: Basic shirt
+        shortDescription:
+          type: string
+          pattern: \S
+          description: The product short description. It cannot be blank.
+          example: Cotton shirt
+        longDescription:
+          type: string
+          description: The product long description.
+          example: 'Basic cotton shirt, available in several colors.'
+        pageUrl:
+          type: string
+          description: The product page URL.
+          example: 'https://shop.example.com/shirt'
+        currency:
+          type: string
+          pattern: \S
+          description: The currency of the prices. It cannot be blank.
+          example: BRL
+        status:
+          $ref: '#/components/schemas/products.status'
+        medias:
+          type: array
+          description: The product medias.
+          items:
+            $ref: '#/components/schemas/products.media-request'
+        options:
+          type: array
+          description: The product options.
+          items:
+            $ref: '#/components/schemas/products.option-request'
+    products.product-replace-request:
+      type: object
+      additionalProperties: false
+      required:
+        - title
+        - shortDescription
+        - currency
+        - variations
+      properties:
+        externalId:
+          type: string
+          description: The product identifier in the client system.
+          example: SHIRT-001
+        title:
+          type: string
+          pattern: \S
+          description: The product title. It cannot be blank.
+          example: Basic shirt
+        shortDescription:
+          type: string
+          pattern: \S
+          description: The product short description. It cannot be blank.
+          example: Cotton shirt
+        longDescription:
+          type: string
+          description: The product long description.
+          example: 'Basic cotton shirt, available in several colors.'
+        pageUrl:
+          type: string
+          description: The product page URL.
+          example: 'https://shop.example.com/shirt'
+        currency:
+          type: string
+          pattern: \S
+          description: The currency of the prices. It cannot be blank.
+          example: BRL
+        status:
+          $ref: '#/components/schemas/products.status'
+        medias:
+          type: array
+          description: The product medias.
+          items:
+            $ref: '#/components/schemas/products.media-request'
+        options:
+          type: array
+          description: The product options.
+          items:
+            $ref: '#/components/schemas/products.option-request'
+        variations:
+          type: array
+          description: The product variations.
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/products.variation-create-request'
+    products.product:
+      type: object
+      properties:
+        id:
+          type: string
+          description: The product identifier.
+          example: 7c1e0f3a-0000-4000-8000-000000000001
+        marketplace:
+          type: string
+          description: 'The marketplace the product comes from: `OWN` (created by the organization) or `SHOPIFY` (integrated). Only OWN products can be changed through the API.'
+          example: OWN
+        externalId:
+          type: string
+          description: The product identifier in the client system.
+          example: SHIRT-001
+        title:
+          type: string
+          description: The product title.
+          example: Basic shirt
+        shortDescription:
+          type: string
+          description: The product short description.
+          example: Cotton shirt
+        longDescription:
+          type: string
+          description: The product long description.
+          example: 'Basic cotton shirt, available in several colors.'
+        pageUrl:
+          type: string
+          description: The product page URL.
+          example: 'https://shop.example.com/shirt'
+        currency:
+          type: string
+          description: The currency of the prices.
+          example: BRL
+        status:
+          $ref: '#/components/schemas/products.status'
+        medias:
+          type: array
+          description: The product medias.
+          items:
+            $ref: '#/components/schemas/products.media'
+        options:
+          type: array
+          description: The product options.
+          items:
+            $ref: '#/components/schemas/products.option'
+        variations:
+          type: array
+          description: The product variations.
+          items:
+            $ref: '#/components/schemas/products.variation'
+    products.status:
+      type: string
+      description: The status.
+      enum:
+        - ACTIVE
+        - INACTIVE
+        - REMOVED
+      example: ACTIVE
+    products.variation-create-request:
+      type: object
+      additionalProperties: false
+      required:
+        - externalId
+        - price
+      properties:
+        externalId:
+          type: string
+          description: The variation identifier in the client system.
+          example: SHIRT-001-BLUE-M
+        sku:
+          type: string
+          description: The variation SKU.
+          example: SHIRT-BLUE-M
+        title:
+          type: string
+          description: The variation title.
+          example: Blue shirt M
+        price:
+          type: integer
+          format: int64
+          description: 'The price, in cents. `0` is accepted.'
+          example: 4990
+        url:
+          type: string
+          description: The variation page URL.
+          example: 'https://shop.example.com/shirt?color=blue'
+        quantityStock:
+          type: integer
+          format: int32
+          description: The quantity in stock.
+          example: 10
+        status:
+          $ref: '#/components/schemas/products.status'
+        optionValues:
+          type: array
+          description: The option values of this variation.
+          items:
+            $ref: '#/components/schemas/products.option-value-request'
+        medias:
+          type: array
+          description: The variation medias.
+          items:
+            $ref: '#/components/schemas/products.media-request'
+    products.variation-patch-request:
+      type: object
+      additionalProperties: false
+      minProperties: 1
+      properties:
+        sku:
+          type: string
+          description: The variation SKU.
+          example: SHIRT-BLUE-M
+        title:
+          type: string
+          description: The variation title.
+          example: Blue shirt M
+        price:
+          type: integer
+          format: int64
+          description: 'The price, in cents.'
+          example: 4990
+        url:
+          type: string
+          description: The variation page URL.
+          example: 'https://shop.example.com/shirt?color=blue'
+        quantityStock:
+          type: integer
+          format: int32
+          description: The quantity in stock.
+          example: 10
+        status:
+          $ref: '#/components/schemas/products.status'
+        optionValues:
+          type: array
+          description: The option values of this variation.
+          items:
+            $ref: '#/components/schemas/products.option-value-request'
+        medias:
+          type: array
+          description: The variation medias.
+          items:
+            $ref: '#/components/schemas/products.media-request'
+    products.variation:
+      type: object
+      properties:
+        id:
+          type: string
+          description: The variation identifier.
+          example: 9a2b4c6d-0000-4000-8000-000000000002
+        externalId:
+          type: string
+          description: The variation identifier in the client system.
+          example: SHIRT-001-BLUE-M
+        title:
+          type: string
+          description: The variation title.
+          example: Blue shirt M
+        shortDescription:
+          type: string
+          description: The short description of the product.
+          example: Cotton shirt
+        longDescription:
+          type: string
+          description: The long description of the product.
+          example: 'Basic cotton shirt, available in several colors.'
+        url:
+          type: string
+          description: The variation page URL.
+          example: 'https://shop.example.com/shirt?color=blue'
+        imageUrl:
+          type: string
+          description: The URL of the main image of the variation.
+          example: 'https://cdn.example.com/shirt-blue.png'
+        medias:
+          type: array
+          description: The variation medias.
+          items:
+            $ref: '#/components/schemas/products.media'
+        sku:
+          type: string
+          description: The variation SKU.
+          example: SHIRT-BLUE-M
+        quantityStock:
+          type: integer
+          format: int32
+          description: The quantity in stock.
+          example: 10
+        price:
+          type: integer
+          format: int64
+          description: 'The price, in cents.'
+          example: 4990
+        status:
+          $ref: '#/components/schemas/products.status'
+        optionValues:
+          type: array
+          description: The option values of this variation.
+          items:
+            $ref: '#/components/schemas/products.option-value'
     reports.flow.entries.base:
       title: Entry object for Flow Report
       description: The entry object model for Flow Report.
@@ -13715,6 +14406,85 @@ components:
       description: The group identifier.
       schema:
         type: string
+    products.externalId:
+      name: externalId
+      in: query
+      required: false
+      description: Filter by the product identifier in the client system.
+      schema:
+        type: string
+    products.marketplace:
+      name: marketplace
+      in: query
+      required: false
+      description: 'Filter by one or more marketplaces (repeat the parameter for multiple values, e.g. marketplace=OWN&marketplace=SHOPIFY). Without it, products from every marketplace are listed.'
+      schema:
+        type: array
+        items:
+          type: string
+          enum:
+            - OWN
+            - SHOPIFY
+    products.page:
+      name: page
+      in: query
+      required: false
+      description: The page number to retrieve (1-based).
+      schema:
+        type: integer
+        minimum: 1
+        default: 1
+    products.productId:
+      name: productId
+      in: path
+      required: true
+      description: The product identifier.
+      schema:
+        type: string
+        pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$'
+        example: 7c1e0f3a-0000-4000-8000-000000000001
+    products.size:
+      name: size
+      in: query
+      required: false
+      description: 'The maximum number of results per page (default: 20, max: 100).'
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 20
+    products.sku:
+      name: sku
+      in: query
+      required: false
+      description: Filter by the variation SKU.
+      schema:
+        type: string
+    products.status:
+      name: status
+      in: query
+      required: false
+      description: Filter by the product status.
+      schema:
+        $ref: '#/components/schemas/products.status'
+    products.variationId:
+      name: variationId
+      in: path
+      required: true
+      description: The variation identifier.
+      schema:
+        type: string
+        pattern: '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$'
+        example: 9a2b4c6d-0000-4000-8000-000000000002
+    products.variationStatus:
+      name: variationStatus
+      in: query
+      required: false
+      description: 'Filter the variations returned in each product by one or more statuses (repeat the parameter for multiple values, e.g. variationStatus=ACTIVE&variationStatus=INACTIVE). It does not remove products from the list. Without it, every variation is returned.'
+      schema:
+        type: array
+        items:
+          $ref: '#/components/schemas/products.status'
     reports.flow.dispatchId:
       name: dispatchId
       in: query
@@ -14984,6 +15754,50 @@ tags:
       `FAILED` - The processment of the batch was unsuccessful. The data was not send to the Contact Manager Database.
 
       On both cenarios, a feedback will be saved. You can check him using the GET requests to check it's URL.
+  - name: Products
+    description: |
+      Manage the product catalog of the organization: products and their variations.
+
+      ## Marketplaces
+
+      Products can be read from every marketplace: `OWN` (created by the organization, through the API or the platform) and `SHOPIFY` (synchronized from an integrated store). Only `OWN` products can be created, changed or removed: a product created through the API is always `OWN`, and a write on an integrated product fails with `INTEGRATED_PRODUCT_READ_ONLY`.
+
+      ## Variations
+
+      Every product has at least one variation. A variation is identified by its `externalId` and by its combination of option values: `optionValues` is a list of `{ "name", "value" }`, where `name` is one of the product `options`.
+
+      Prices are integers, in cents.
+
+      ## Medias
+
+      Products and variations accept a list of `medias`. Every media must have a `url`, and only images are supported (`type` `IMAGE`, or no `type`). The image is copied to the ZENVIA storage, so the `url` must be publicly reachable. When no media is marked as `main`, the first one becomes the main media.
+
+      ## Lists
+
+      Lists are paginated with `page` (starting at 1) and `size` (default 20, max 100). The total of results is returned in the `x-total` header, and the applied page and page size in `x-page` and `x-page-size`.
+
+      The products list returns each product with its variations, like `GET /products/{productId}`. Use `variationStatus` to return only the variations with the given statuses: it filters the variations of each product and does not remove products from the list. To list the variations of a single product, use `GET /products/{productId}/variations`.
+
+      ## Errors
+
+      Errors follow the format described in [Error Handling](#section/Error-Handling). Besides `VALIDATION_ERROR`, the product catalog can respond with these error codes:
+
+      - `PRODUCT_NOT_FOUND` - The product does not exist in the organization.
+      - `VARIATION_NOT_FOUND` - The variation does not exist in the product.
+      - `DUPLICATE_EXTERNAL_ID` - Another product already has the same `externalId`.
+      - `DUPLICATE_VARIATION_EXTERNAL_ID` - Another variation already has the same `externalId`.
+      - `DUPLICATE_OPTION_COMBINATION` - Another variation already has the same option values.
+      - `OPTION_IN_USE` - The option is used by variations of the product and its values cannot be changed.
+      - `LAST_VARIATION` - The last variation of a product cannot be removed.
+      - `INACTIVE_PRODUCT` - A variation cannot be activated while its product is not active.
+      - `PRODUCT_REMOVED` - The product was removed; `REMOVED` is a final status and the product cannot be changed.
+      - `INTEGRATED_PRODUCT_READ_ONLY` - The product comes from an integrated marketplace and cannot be changed.
+      - `MEDIA_UPLOAD_FAILED` - The media storage is temporarily unavailable (status `503`). Try again later.
+
+      A `VALIDATION_ERROR` lists the invalid fields in `details`, each one with a `code`, the `path` of the field and a `message`. Besides the field validations, these codes can appear there:
+
+      - `INVALID_MEDIA_URL` - The media has no `url`, is not an image, or could not be read from its `url`.
+      - `TOO_MANY_MEDIAS` - The request has more new medias to store than the limit per request.
   - name: Product Batches
     description: |
       Import batches of product-related data from platforms and databases external to ZENVIA Customer Cloud. This imported data will help power features like **RFV Calculation** and the **Product Catalog Database**, alongside other features that are used alongside other APIs like:
@@ -15624,6 +16438,7 @@ x-tagGroups:
       - Contact Batches
   - name: Products
     tags:
+      - Products
       - Product Batches
   - name: Orders
     tags:
