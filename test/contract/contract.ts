@@ -2,7 +2,7 @@
 import { readdirSync, readFileSync } from 'fs';
 import { join } from 'path';
 import { assert } from 'chai';
-import * as Enforcer from 'openapi-enforcer';
+import Enforcer from 'openapi-enforcer';
 import spec from '../../spec';
 
 describe('Loading OpenAPI specification by Enforcer', function() {
@@ -122,6 +122,10 @@ describe('API contract test against OpenAPI specification', () => {
 
   describe('batches', async () => {
     loadTestCases('batches');
+  });
+
+  describe('products', async () => {
+    loadTestCases('products');
   });
 
 });

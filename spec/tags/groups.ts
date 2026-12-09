@@ -49,7 +49,7 @@ const groups: TagGroupObject[] = [
   },
   {
     name: 'Products',
-    tags: ['Product Batches'],
+    tags: ['Products', 'Product Batches'],
   },
   {
     name: 'Orders',

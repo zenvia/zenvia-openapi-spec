@@ -1,0 +1,15 @@
+{
+  "name": "delete a variation",
+  "request": {
+    "method": "DELETE",
+    "path": "/products/7c1e0f3a-0000-4000-8000-000000000001/variations/9a2b4c6d-0000-4000-8000-000000000002",
+    "query": {},
+    "headers": {
+      "x-api-token": "some-api-token"
+    }
+  },
+  "response": {
+    "status": 204,
+    "headers": {}
+  }
+}
