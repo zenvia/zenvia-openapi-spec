@@ -48,8 +48,8 @@ const groups: TagGroupObject[] = [
     ],
   },
   {
-    name: 'Products',
-    tags: ['Products', 'Product Batches'],
+    name: 'Product Catalog',
+    tags: ['Products'],
   },
   {
     name: 'Orders',
@@ -58,6 +58,10 @@ const groups: TagGroupObject[] = [
   {
     name: 'Invoices',
     tags: ['Invoice Batches'],
+  },
+  {
+    name: 'Product Batches',
+    tags: ['Product Batches'],
   },
   {
     name: 'Reports',
