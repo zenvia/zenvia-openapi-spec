@@ -1,5 +1,6 @@
 const buttons = [
   { name: 'MPM', whatsappOnly: true, unpublished: false },
+  { name: 'CATALOG', whatsappOnly: true, unpublished: false },
   { name: 'PHONE_NUMBER', whatsappOnly: false, unpublished: false },
   { name: 'COPY_CODE', whatsappOnly: true, unpublished: false },
   { name: 'ORDER_DETAILS', whatsappOnly: true, unpublished: true },
